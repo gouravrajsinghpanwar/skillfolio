@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Skillfolio - AI Resume & Portfolio Builder | “Skills matter. Show them right.”</title>
+    <meta name="description"
+        content="Create professional resumes and stunning portfolio websites in minutes with Skillfolio. The ultimate tool to Show Skill and Get Hired. Export to PDF or host your site." />
+    <meta name="keywords"
+        content="Skillfolio, Resume Maker, Portfolio Generator, Free CV Builder, Online Portfolio, Get Hired, Resume to Website, Job Application Tool" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Skillfolio" />
+
+    <meta property="og:type" content="SkillFolio" />
+    <meta property="og:url" content="https://skillfolio.tech/" />
+    <meta property="og:title" content="Skillfolio - Skills matter. Show them right." />
+    <meta property="og:description"
+        content="Build your professional resume and portfolio in minutes. Stand out from the crowd." />
+    <meta property="og:image" content="https://skillfolio.tech/logo.png" />
+
+    <link rel="icon" href="https://skillfolio.tech/logo.png" type="image/png">
+    <link rel="shortcut icon" href="https://skillfolio.tech/pages/favicon.ico" type="image/x-icon">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital,wght@0,400;1,400&family=Merriweather:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Roboto+Mono:wght@400&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("1q2gC-svDcwuVVv3h");
+        })();
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2837889416928405"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-2837889416928405">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-950 text-slate-50 min-h-screen">
+    <div id="autoSaveIndicator" class="auto-save-indicator">
+        <i class="fas fa-save mr-2"></i> Auto-saved
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <button id="darkModeToggle" class="dark-mode-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <button id="themeSelector" class="theme-selector">
+        <i class="fas fa-palette"></i>
+    </button>
+
+    <div id="themePalette" class="theme-palette">
+        <div class="grid grid-cols-3 gap-2">
+            <div class="theme-color bg-blue-500 active" data-theme="blue"></div>
+            <div class="theme-color bg-purple-500" data-theme="purple"></div>
+            <div class="theme-color bg-green-500" data-theme="green"></div>
+            <div class="theme-color bg-red-500" data-theme="red"></div>
+            <div class="theme-color bg-yellow-500" data-theme="yellow"></div>
+            <div class="theme-color bg-pink-500" data-theme="pink"></div>
+        </div>
+    </div>
+
+    <div id="resumeGenerator" class="max-w-7xl mx-auto px-4 py-8">
+        <header class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Skillfolio Logo"
+                        class="w-10 h-10 md:w-12 md:h-12 object-contain drop-shadow-lg float-animation">
+
+                    <h1 class="text-4xl font-bold tracking-tight gradient-text">
+                        Skillfolio
+                    </h1>
+                </div>
+                <p class="text-slate-400 mt-2 text-sm ml-1">
+                    “Skills matter,<span class="text-emerald-400 font-semibold"> Show them right.”</span>.
+                </p>
+            </div>
+            <div class="flex gap-2 text-xs md:text-sm">
+                <span class="px-3 py-1 rounded-full bg-emerald-600/20 text-emerald-300 border border-emerald-500/40">
+                    <i class="fas fa-cloud-upload-alt mr-1"></i> Auto-save
+                </span>
+                <span class="px-3 py-1 rounded-full bg-indigo-600/20 text-indigo-300 border border-indigo-500/40">
+                    <i class="fas fa-file-pdf mr-1"></i> PDF + Web
+                </span>
+                <span class="px-3 py-1 rounded-full bg-amber-600/20 text-amber-300 border border-amber-500/40">
+                    <i class="fas fa-bolt mr-1"></i> Fast & Secure
+                </span>
+            </div>
+        </header>
+
+        <div class="step-indicator mb-8">
+            <div class="step active">1</div>
+            <div class="step">2</div>
+            <div class="step">3</div>
+            <div class="step">4</div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 items-start">
+            <section
+                class="lg:col-span-2 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl hover-lift">
+                <h2 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                    <span class="w-1.5 h-5 rounded-full bg-emerald-500 pulse-slow-animation"></span>
+                    Fill your details
+                </h2>
+                <div class="mb-5 p-4 bg-slate-800/50 rounded-xl border border-slate-700">
+                    <h3 class="font-semibold mb-3 text-emerald-400"><i class="fas fa-palette mr-2"></i> Design & Fonts
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Font Style</label>
+                            <select id="fontSelector"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm outline-none focus:border-emerald-500">
+                                <option value="font-inter">Modern (Inter)</option>
+                                <option value="font-lora">Elegant (Lora)</option>
+                                <option value="font-merriweather">Classic (Merriweather)</option>
+                                <option value="font-oswald">Bold (Oswald)</option>
+                                <option value="font-playfair">Luxury (Playfair)</option>
+                                <option value="font-mono">Tech (Roboto Mono)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">QR Code Link</label>
+                            <input type="text" id="qrInput" placeholder="https://linkedin.com/in/you"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm outline-none focus:border-emerald-500">
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-700">
+                            <label class="text-xs text-slate-400 block mb-1">Resume Structure (Layouts)</label>
+                            <select id="layoutSelector"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm outline-none focus:border-emerald-500">
+                                <option value="layout-classic">Classic (Simple Top-Down)</option>
+                                <option value="layout-sidebar-left">Modern (Left Sidebar)</option>
+                                <option value="layout-sidebar-right">Elegant (Right Sidebar)</option>
+                                <option value="layout-compact">Compact (Grid Style)</option>
+                                <option value="layout-creative">Creative (Header Banner)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="resumeForm" class="space-y-4 text-sm">
+                    <div class="resume-section-toggle active">
+                        <h3 class="font-semibold flex items-center">
+                            <i class="fas fa-user mr-2 text-blue-400"></i> Basic Information
+                            <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                        </h3>
+                    </div>
+                    <div class="resume-section-content" style="max-height: 500px;">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="col-span-full mb-4">
+                                <label class="block text-slate-300 mb-2">Profile Photo (Recommended)</label>
+                                <div class="flex items-center space-x-4">
+                                    <div class="shrink-0">
+                                        <img id="previewImageIcon"
+                                            class="h-16 w-16 object-cover rounded-full border-2 border-slate-600 bg-slate-800"
+                                            src="https://via.placeholder.com/150" alt="Profile photo" />
+                                    </div>
+                                    <label class="block">
+                                        <span class="sr-only">Choose profile photo</span>
+                                        <input type="file" id="profilePicInput" accept="image/*" class="block w-full text-sm text-slate-400
+file:mr-4 file:py-2 file:px-4
+file:rounded-full file:border-0
+file:text-sm file:font-semibold
+file:bg-emerald-600 file:text-white
+hover:file:bg-emerald-500 cursor-pointer" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-1">Full Name</label>
+                                <input id="name" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-1">Tagline / Role</label>
+                                <input id="title" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+                            <div>
+                                <label class="block text-slate-300 mb-1">Email</label>
+                                <input id="email" type="email"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-1">Phone</label>
+                                <input id="phone" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-1">Location</label>
+                                <input id="location" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                            <div>
+                                <label class="block text-slate-300 mb-1">LinkedIn</label>
+                                <input id="linkedin" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-1">GitHub / Portfolio</label>
+                                <input id="github" type="text"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="draggableArea">
+
+                        <div class="resume-section-wrapper">
+                            <div class="resume-section-toggle">
+                                <h3 class="font-semibold flex items-center">
+                                    <i class="fas fa-tools mr-2 text-green-400"></i> Skills
+                                    <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                                </h3>
+                            </div>
+                            <label class="block mb-1 text-slate-300">Skills (Press Enter to add)</label>
+                            <div class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus-within:ring-2 focus-within:ring-emerald-500 hover-glow flex flex-wrap gap-2 items-center"
+                                id="skillsContainer">
+                                <input type="text" id="skillInput"
+                                    class="bg-transparent border-none outline-none text-slate-300 flex-grow min-w-[100px]"
+                                    placeholder="Type & Enter (e.g. Java)" />
+                            </div>
+                            <input type="hidden" id="skills" />
+                        </div>
+
+                        <div class="resume-section-wrapper">
+                            <div class="resume-section-toggle">
+                                <h3 class="font-semibold flex items-center">
+                                    <i class="fas fa-file-alt mr-2 text-purple-400"></i> Summary
+                                    <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                                </h3>
+                            </div>
+                            <div class="resume-section-content">
+                                <label class="block mb-1 text-slate-300">Short Summary</label>
+                                <textarea id="summary" rows="3"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow"
+                                    placeholder="2–3 lines about yourself, experience and impact."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="resume-section-wrapper">
+                            <div class="resume-section-toggle">
+                                <h3 class="font-semibold flex items-center">
+                                    <i class="fas fa-graduation-cap mr-2 text-yellow-400"></i> Education
+                                    <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                                </h3>
+                            </div>
+                            <div class="resume-section-content">
+                                <label class="block mb-1 text-slate-300">Education</label>
+                                <textarea id="education" rows="3"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow"
+                                    placeholder="B.Tech CSE – XYZ College (2023–2027)&#10;12th – ABC School (Year, %)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="resume-section-wrapper">
+                            <div class="resume-section-toggle">
+                                <h3 class="font-semibold flex items-center">
+                                    <i class="fas fa-briefcase mr-2 text-red-400"></i> Projects / Experience
+                                    <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                                </h3>
+                            </div>
+                            <div class="resume-section-content">
+                                <label class="block mb-1 text-slate-300">Projects / Experience</label>
+                                <textarea id="experience" rows="4"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow"
+                                    placeholder="- Built an AI Assistant using Python, Gemini API, and speech recognition.&#10;- Created a cyber security scanner with Nmap automation."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="resume-section-wrapper">
+                            <div class="resume-section-toggle">
+                                <h3 class="font-semibold flex items-center">
+                                    <i class="fas fa-trophy mr-2 text-pink-400"></i> Achievements / Extra
+                                    <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                                </h3>
+                            </div>
+                            <div class="resume-section-content">
+                                <label class="block mb-1 text-slate-300">Achievements / Extra</label>
+                                <textarea id="extra" rows="3"
+                                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 hover-glow"
+                                    placeholder="- Won Hackathon at XYZ College&#10;- Speaker at Cybersecurity Club"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-3">
+                        <button type="button" id="updatePreviewBtn"
+                            class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">
+                            <i class="fas fa-sync-alt mr-2"></i> Update Preview
+                        </button>
+                        <button type="button" id="whatsappBtn"
+                            class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-sm font-semibold">
+                            <i class="fab fa-whatsapp mr-2"></i> Share via WhatsApp
+                        </button>
+                        <button type="button" id="downloadPdfBtn"
+                            class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">
+                            <i class="fas fa-file-pdf mr-2"></i> Download as PDF
+                        </button>
+                        <button type="button" id="saveTemplateBtn"
+                            class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-semibold">
+                            <i class="fas fa-save mr-2"></i> Save Template
+                        </button>
+                        <button type="button" id="openLoadModalBtn"
+                            class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-sm font-semibold">
+                            <i class="fas fa-folder-open mr-2"></i> Load
+                        </button>
+                        <button type="button" id="resetDataBtn"
+                            class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-colors">
+                            <i class="fas fa-trash-alt mr-2"></i> Reset
+                        </button>
+                    </div>
+                </form>
+
+                <div class="pt-4 border-t border-slate-800 mt-4">
+                    <h3 class="text-md font-semibold mb-3 text-slate-300">Generate Portfolio Website</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 resume-templates">
+
+                        <div class="template-preview active" data-template="portfolio1">
+                            <div class="template-thumbnail">
+                                <i class="fas fa-desktop text-3xl"></i>
+                            </div>
+                            <div class="template-name">Modern Portfolio</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio2">
+                            <div class="template-thumbnail">
+                                <i class="fas fa-paint-brush text-3xl"></i>
+                            </div>
+                            <div class="template-name">Creative Portfolio</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio3">
+                            <div class="template-thumbnail">
+                                <i class="fas fa-briefcase text-3xl"></i>
+                            </div>
+                            <div class="template-name">Professional Portfolio</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio4">
+                            <div class="template-thumbnail bg-black text-green-500">
+                                <i class="fas fa-terminal text-3xl"></i>
+                            </div>
+                            <div class="template-name">Hacker</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio5">
+                            <div class="template-thumbnail bg-slate-800 text-pink-500">
+                                <i class="fas fa-bolt text-2xl"></i>
+                            </div>
+                            <div class="template-name">Cyber</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio6">
+                            <div class="template-thumbnail bg-gray-100 text-black">
+                                <i class="fas fa-camera text-2xl"></i>
+                            </div>
+                            <div class="template-name">Minimal</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio7">
+                            <div class="template-thumbnail bg-yellow-400 text-black border-2 border-black">
+                                <i class="fas fa-cube text-2xl"></i>
+                            </div>
+                            <div class="template-name font-bold">Brutalist</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio8">
+                            <div class="template-thumbnail bg-[#f0e6d2] text-[#2c2c2c]">
+                                <i class="fas fa-newspaper text-2xl"></i>
+                            </div>
+                            <div class="template-name font-serif">News</div>
+                        </div>
+
+                        <div class="template-preview" data-template="portfolio9">
+                            <div class="template-thumbnail bg-slate-900 text-violet-500">
+                                <i class="fas fa-gamepad text-2xl"></i>
+                            </div>
+                            <div class="template-name">Gamer</div>
+                        </div>
+
+                    </div> <button type="button" id="generatePortfolioBtn"
+                        class="mt-4 w-full px-4 py-3 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-sm font-semibold shadow-lg hover:shadow-purple-500/30 transition-all">
+                        <i class="fas fa-rocket mr-2"></i> Generate Portfolio
+                    </button>
+                </div>
+        </div>
+
+        </form>
+        </section>
+
+        <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl hover-lift">
+            <h2 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-indigo-500 pulse-slow-animation"></span>
+                Live Resume Preview
+            </h2>
+            <div id="resumePreview"
+                class="bg-white text-slate-800 shadow-[0_20px_50px_rgba(8,_112,_184,_0.7)] p-8 md:p-12 min-h-[297mm] h-auto relative font-inter transition-all duration-300 isolate group w-full max-w-[210mm] mx-auto overflow-hidden">
+
+                <div id="resumeQrDisplay"
+                    class="absolute top-8 right-8 w-24 h-24 hidden z-20 border-4 border-white shadow-lg bg-white rounded-xl transform hover:scale-110 transition-transform duration-300">
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center border-b border-slate-200 pb-8 mb-10">
+
+                    <div id="resumePhotoContainer" class="hidden mb-6 relative group/photo flex-shrink-0">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur opacity-30 group-hover/photo:opacity-60 transition-opacity duration-500">
+                        </div>
+                        <img id="resumeImgPreview" src=""
+                            class="relative w-36 h-36 rounded-full object-cover border-[5px] border-white shadow-xl z-10">
+                        <div class="absolute bottom-2 right-2 z-20 bg-white p-1.5 rounded-full shadow-md text-blue-500">
+                            <i class="fas fa-check-circle text-lg"></i>
+                        </div>
+                    </div>
+
+                    <h1 id="prevName"
+                        class="text-4xl md:text-5xl font-black text-black uppercase tracking-tight mb-3 text-center drop-shadow-sm break-words max-w-full leading-tight">
+                        Your Name
+                    </h1>
+
+                    <div class="flex items-center gap-3 mb-6 w-full justify-center">
+                        <span class="h-[1px] w-8 bg-slate-300 flex-shrink-0"></span>
+                        <p id="prevTitle"
+                            class="text-base md:text-lg text-black font-bold uppercase tracking-[0.2em] text-center break-words max-w-[80%]">
+                            Your Role
+                        </p>
+                        <span class="h-[1px] w-8 bg-slate-300 flex-shrink-0"></span>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 text-xs font-semibold w-full">
+                        <span id="prevEmail"
+                            class="flex items-center bg-slate-50 border border-slate-200 px-4 py-2 rounded-full text-slate-900 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all duration-300 cursor-default max-w-full">
+                            <i class="fas fa-envelope mr-2 text-blue-500 flex-shrink-0"></i>
+                            <span class="break-all">email@example.com</span>
+                        </span>
+                        <span id="prevPhone"
+                            class="flex items-center bg-slate-50 border border-slate-200 px-4 py-2 rounded-full text-slate-900 hover:bg-green-50 hover:text-green-600 hover:border-green-200 transition-all duration-300 cursor-default">
+                            <i class="fas fa-phone mr-2 text-green-500 flex-shrink-0"></i>
+                            <span class="whitespace-nowrap">+91-9876543210</span>
+                        </span>
+                        <span id="prevLocation"
+                            class="flex items-center bg-slate-50 border border-slate-200 px-4 py-2 rounded-full text-slate-900 hover:bg-amber-50 hover:text-amber-600 hover:border-amber-200 transition-all duration-300 cursor-default max-w-full text-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-amber-500 flex-shrink-0"></i>
+                            <span class="break-words">City, Country</span>
+                        </span>
+                    </div>
+
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" id="prevLinkedin"
+                            class="text-slate-500 hover:text-blue-700 transition-colors transform hover:scale-110 duration-200"><i
+                                class="fab fa-linkedin text-2xl"></i></a>
+                        <a href="#" id="prevGithub"
+                            class="text-slate-500 hover:text-slate-900 transition-colors transform hover:scale-110 duration-200"><i
+                                class="fab fa-github text-2xl"></i></a>
+                    </div>
+                </div>
+
+                <div class="relative z-10 space-y-8">
+
+                    <div id="summarySection" class="group">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <i class="fas fa-user-tie text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 uppercase tracking-wide">Profile</h3>
+                        </div>
+                        <div
+                            class="border-l-4 border-slate-100 pl-4 ml-5 group-hover:border-blue-200 transition-colors duration-300">
+                            <p id="prevSummary"
+                                class="text-sm text-slate-600 leading-7 text-justify break-words whitespace-pre-line w-full">
+                                Your professional summary goes here. Keep it concise and impactful.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="skillsSection" class="group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <i class="fas fa-layer-group text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 uppercase tracking-wide">Skills</h3>
+                        </div>
+                        <ul id="prevSkills" class="flex flex-wrap gap-2 pl-14 list-none w-full">
+                            <li
+                                class="px-3 py-1 bg-white border border-slate-200 rounded-md text-xs font-bold text-slate-600 shadow-sm break-words">
+                                HTML5</li>
+                        </ul>
+                    </div>
+
+                    <div id="experienceSection" class="group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <i class="fas fa-briefcase text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 uppercase tracking-wide">Experience</h3>
+                        </div>
+                        <div class="pl-5 ml-5 border-l border-slate-200 space-y-6">
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-purple-400 ring-4 ring-white"></span>
+                                <div id="prevExperience"
+                                    class="text-sm text-slate-600 whitespace-pre-line leading-7 break-words w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="educationSection" class="group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 uppercase tracking-wide">Education</h3>
+                        </div>
+                        <div class="pl-5 ml-5 border-l border-slate-200">
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-white"></span>
+                                <div id="prevEducation"
+                                    class="text-sm text-slate-600 whitespace-pre-line leading-7 break-words w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="extraSection" class="group">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <i class="fas fa-star text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 uppercase tracking-wide">Additional</h3>
+                        </div>
+                        <p id="prevExtra"
+                            class="text-sm text-slate-600 whitespace-pre-line leading-7 pl-14 break-words w-full"></p>
+                    </div>
+
+                </div>
+
+        </section>
+    </div>
+    </div>
+    </div>
+
+    <div id="portfolio1" class="portfolio-template">
+        <button class="back-button" onclick="showResumeGenerator()">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio1')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+
+        <div class="particles" id="particles1"></div>
+
+        <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="container mx-auto px-6 text-center z-10">
+                <div class="fade-in-up-animation">
+                    <h1 id="port1Name" class="text-5xl md:text-7xl font-bold mb-4 gradient-text">
+                        Your Name
+                    </h1>
+                    <p id="port1Title" class="text-xl md:text-2xl text-slate-300 mb-8 slide-in-animation">
+                        Your Role / Tagline
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" id="port1Linkedin"
+                            class="glass-effect px-6 py-3 rounded-full hover-lift">LinkedIn</a>
+                        <a href="#" id="port1Github" class="glass-effect px-6 py-3 rounded-full hover-lift">GitHub</a>
+                        <a href="#" id="port1Contact"
+                            class="bg-blue-600 px-6 py-3 rounded-full hover:bg-blue-500 hover-lift">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 gradient-text">About Me</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p id="port1Summary" class="text-lg text-slate-300 mb-6">
+                            Your professional summary will appear here.
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-8 hover-lift">
+                        <h3 class="text-2xl font-bold mb-4">Skills</h3>
+                        <div id="port1Skills" class="flex flex-wrap gap-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-slate-900/60">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 gradient-text">Experience & Projects</h2>
+                <div class="max-w-3xl mx-auto">
+                    <p id="port1Experience" class="text-slate-200 leading-relaxed">
+                        Your projects and experience details will appear here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6">
+            <div class="container mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-8 gradient-text">Get In Touch</h2>
+                <div class="flex flex-wrap justify-center gap-6 text-slate-300">
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-blue-400 mr-3"></i>
+                        <span id="port1Email">your.email@example.com</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-green-400 mr-3"></i>
+                        <span id="port1Phone">+91-XXXXXXXXXX</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-red-400 mr-3"></i>
+                        <span id="port1Location">Your City, Country</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="portfolio2" class="portfolio-template">
+        <button class="back-button" onclick="showResumeGenerator()">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio2')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+        <div class="particles" id="particles2"></div>
+
+        <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in-up-animation">
+                        <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">
+                            Hello, I'm <span id="port2Name">Your Name</span>
+                        </h1>
+                        <p id="port2Title" class="text-xl text-slate-300 mb-4">
+                            Your Role / Tagline
+                        </p>
+                        <p id="port2Summary" class="text-lg text-slate-400 mb-8">
+                            Your professional summary will appear here with creative styling.
+                        </p>
+                    </div>
+                    <div class="relative">
+                        <div
+                            class="w-80 h-80 mx-auto rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center float-animation">
+                            <div class="w-72 h-72 rounded-full bg-slate-900 flex items-center justify-center">
+                                <i class="fas fa-code text-5xl text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 gradient-text">My Skills</h2>
+                <div id="port2Skills" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-slate-900/60">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 gradient-text">Projects & Education</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold mb-4">Projects / Experience</h3>
+                        <p id="port2Experience" class="text-slate-200">
+                            Your projects and experience details will appear here with creative presentation.
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold mb-4">Education</h3>
+                        <p id="port2Education" class="text-slate-200">
+                            Your education details will appear here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6">
+            <div class="container mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-8 gradient-text">Let's Create Together</h2>
+                <div class="max-w-md mx-auto glass-effect rounded-2xl p-8">
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Email</label>
+                            <p id="port2Email" class="text-white">your.email@example.com</p>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Phone</label>
+                            <p id="port2Phone" class="text-white">+91-XXXXXXXXXX</p>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Location</label>
+                            <p id="port2Location" class="text-white">Your City, Country</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#" id="port2Linkedin" class="text-blue-400 hover:text-blue-300 mr-4"><i
+                                    class="fab fa-linkedin"></i> LinkedIn</a>
+                            <a href="#" id="port2Github" class="text-purple-400 hover:text-purple-300"><i
+                                    class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="portfolio3" class="portfolio-template">
+        <button class="back-button" onclick="showResumeGenerator()">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio3')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+
+        <div class="particles" id="particles3"></div>
+
+        <header class="py-6 px-6 glass-effect sticky top-0 z-50">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 id="port3Name" class="text-2xl font-bold gradient-text">Your Name</h1>
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-6 text-sm">
+                        <li><a href="#about" class="hover:text-blue-400">About</a></li>
+                        <li><a href="#experience" class="hover:text-blue-400">Experience</a></li>
+                        <li><a href="#skills" class="hover:text-blue-400">Skills</a></li>
+                        <li><a href="#contact" class="hover:text-blue-400">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="min-h-screen flex items-center justify-center px-6">
+            <div class="container mx-auto text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        <span id="port3NameHero" class="gradient-text">Your Name</span>
+                    </h1>
+                    <p id="port3Title" class="text-2xl text-slate-300 mb-6">
+                        Your Role / Tagline
+                    </p>
+                    <p id="port3Summary" class="text-lg text-slate-400 mb-10">
+                        Your professional summary will appear here with a clean, corporate style.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 px-6 bg-slate-900/40">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Professional Profile</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-effect rounded-xl p-6 text-center">
+                        <i class="fas fa-graduation-cap text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Education</h3>
+                        <p id="port3Education" class="text-slate-200 text-sm">
+                            Your education details will appear here.
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 text-center">
+                        <i class="fas fa-briefcase text-3xl text-purple-400 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Experience</h3>
+                        <p id="port3Experience" class="text-slate-200 text-sm">
+                            Your experience details will appear here.
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 text-center">
+                        <i class="fas fa-trophy text-3xl text-amber-400 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Achievements</h3>
+                        <p id="port3Extra" class="text-slate-200 text-sm">
+                            Your achievements will appear here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Technical Skills</h2>
+                <div id="port3Skills" class="max-w-3xl mx-auto space-y-4">
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 px-6 bg-slate-900/40">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Get In Touch</h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Contact Information</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-cyan-400 mr-3"></i>
+                                <span id="port3Email">your.email@example.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-green-400 mr-3"></i>
+                                <span id="port3Phone">+91-XXXXXXXXXX</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-red-400 mr-3"></i>
+                                <span id="port3Location">Your City, Country</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-lg font-semibold mb-3">Connect</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" id="port3Linkedin" class="text-blue-400 hover:text-blue-300"><i
+                                        class="fab fa-linkedin text-2xl"></i></a>
+                                <a href="#" id="port3Github" class="text-slate-200 hover:text-white"><i
+                                        class="fab fa-github text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6">
+                        <h3 class="text-2xl font-bold mb-4">Send a Message</h3>
+                        <form class="space-y-3 text-sm">
+                            <input type="text" placeholder="Your Name"
+                                class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <input type="email" placeholder="Your Email"
+                                class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <textarea placeholder="Your Message" rows="4"
+                                class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+                            <button type="submit" class="w-full bg-cyan-600 py-3 rounded-lg hover:bg-cyan-500">Send
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="portfolio4" class="portfolio-template bg-black font-mono text-green-400 relative overflow-hidden">
+        <button class="back-button bg-green-700 text-black hover:bg-green-600"><i class="fas fa-arrow-left mr-2"></i>
+            System Exit</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio4')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none"
+            style="background-image: linear-gradient(0deg, transparent 24%, rgba(0, 255, 0, .3) 25%, rgba(0, 255, 0, .3) 26%, transparent 27%, transparent 74%, rgba(0, 255, 0, .3) 75%, rgba(0, 255, 0, .3) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 255, 0, .3) 25%, rgba(0, 255, 0, .3) 26%, transparent 27%, transparent 74%, rgba(0, 255, 0, .3) 75%, rgba(0, 255, 0, .3) 76%, transparent 77%, transparent); background-size: 50px 50px;">
+        </div>
+        <div class="container mx-auto px-6 py-20 relative z-10 min-h-screen flex flex-col justify-center">
+            <div
+                class="border-2 border-green-500 p-8 rounded bg-black/80 shadow-[0_0_20px_rgba(0,255,0,0.4)] max-w-4xl mx-auto w-full">
+                <div class="space-y-4">
+                    <p
+                        class="typing-effect overflow-hidden whitespace-nowrap border-r-2 border-green-400 animate-typing">
+                        > Initialize_Profile <span id="port4Name" class="font-bold text-white">Name</span>
+                    </p>
+                    <p class="opacity-0 animate-fade-in delay-1000">> Role: <span id="port4Title"
+                            class="text-white">Developer</span></p>
+                    <div class="py-4 opacity-0 animate-fade-in delay-2000">
+                        <span class="text-white bg-green-900 px-2 py-1 text-xs mr-2">Summary</span>
+                        <span id="port4Summary" class="text-sm opacity-80"></span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mt-6 opacity-0 animate-fade-in delay-2500">
+                        <div class="border border-green-800 p-4 hover:bg-green-900/30 transition">
+                            <h3 class="text-white border-b border-green-800 mb-2">> Experience.log</h3>
+                            <p id="port4Experience" class="text-xs whitespace-pre-line"></p>
+                        </div>
+                        <div class="border border-green-800 p-4 hover:bg-green-900/30 transition">
+                            <h3 class="text-white border-b border-green-800 mb-2">> Education.log</h3>
+                            <p id="port4Education" class="text-xs whitespace-pre-line"></p>
+                        </div>
+                    </div>
+                    <div
+                        class="mt-8 pt-4 border-t border-green-800 flex justify-between items-center opacity-0 animate-fade-in delay-3000">
+                        <div><span class="mr-4">> Contact: <span id="port4Email"></span></span></div>
+                        <div class="flex gap-4">
+                            <a href="#" id="port4Github" class="hover:text-white hover:underline">[GitHub]</a>
+                            <a href="#" id="port4Linkedin" class="hover:text-white hover:underline">[LinkedIn]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio5" class="portfolio-template bg-slate-900 text-white relative overflow-x-hidden">
+        <button class="back-button bg-pink-600 hover:bg-pink-500 border-2 border-cyan-400"><i
+                class="fas fa-bolt mr-2"></i> Back</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio5')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500 rounded-full blur-[120px] opacity-20 animate-pulse">
+        </div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-pink-500 rounded-full blur-[120px] opacity-20 animate-pulse">
+        </div>
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="text-center mb-16">
+                <h1 id="port5Name" class="text-7xl md:text-9xl font-black uppercase italic tracking-tighter"
+                    style="-webkit-text-stroke: 2px rgba(255,255,255,0.1); color: transparent; background-image: linear-gradient(to bottom, #fff, #aaa); background-clip: text;">
+                    Name</h1>
+                <div class="relative -mt-8 md:-mt-12">
+                    <h2 id="port5Title"
+                        class="text-3xl md:text-5xl font-bold text-cyan-400 bg-slate-900 inline-block px-4 rotate-2 border-2 border-pink-500 shadow-[4px_4px_0px_#ec4899]">
+                        The Role</h2>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-12 gap-8 max-w-6xl mx-auto">
+                <div class="md:col-span-4 space-y-6">
+                    <div class="bg-slate-800/50 border-l-4 border-cyan-400 p-6 backdrop-blur-md">
+                        <h3 class="font-bold text-pink-500 mb-2 uppercase tracking-widest text-xs">About_Me</h3>
+                        <p id="port5Summary" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div class="bg-slate-800/50 border-l-4 border-yellow-400 p-6 backdrop-blur-md">
+                        <h3 class="font-bold text-yellow-500 mb-2 uppercase tracking-widest text-xs">Connect</h3>
+                        <p id="port5Email" class="text-sm text-white mb-2"></p>
+                        <p id="port5Phone" class="text-sm text-slate-400"></p>
+                    </div>
+                </div>
+                <div class="md:col-span-8">
+                    <div class="bg-slate-800/80 p-8 border border-slate-700 relative">
+                        <div class="absolute -top-2 -right-2 w-4 h-4 bg-cyan-500"></div>
+                        <div class="absolute -bottom-2 -left-2 w-4 h-4 bg-pink-500"></div>
+                        <h3 class="text-2xl font-bold mb-6 flex items-center"><span
+                                class="w-8 h-1 bg-cyan-500 mr-4"></span> WORK HISTORY</h3>
+                        <div id="port5Experience"
+                            class="space-y-6 text-slate-300 whitespace-pre-line border-l border-slate-700 pl-6 ml-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio6" class="portfolio-template bg-white text-black font-serif">
+        <button class="back-button bg-black text-white hover:bg-gray-800"><i class="fas fa-arrow-left mr-2"></i>
+            Return</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio6')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+
+        <div class="max-w-4xl mx-auto px-6 py-24">
+            <header class="text-center mb-24 animate-fade-in-up">
+                <div class="w-1 h-16 bg-black mx-auto mb-8"></div>
+                <h1 id="port6Name" class="text-5xl md:text-6xl font-normal mb-4 tracking-tight">Your Name</h1>
+                <p id="port6Title" class="text-sm uppercase tracking-[0.3em] text-gray-500">Your Role</p>
+            </header>
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div class="space-y-12">
+                    <section>
+                        <h2 class="text-lg font-bold border-b border-black pb-2 mb-4">01. Profile</h2>
+                        <p id="port6Summary" class="text-gray-600 leading-8 text-lg font-light"></p>
+                    </section>
+                    <section>
+                        <ul class="space-y-2 text-gray-600">
+                            <li id="port6Email"></li>
+                            <li id="port6Phone"></li>
+                            <li id="port6Location"></li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="bg-gray-50 p-8 pt-12 space-y-10">
+                    <section>
+                        <h2 class="text-lg font-bold mb-4">03. Experience</h2>
+                        <p id="port6Experience"
+                            class="text-sm text-gray-700 leading-relaxed whitespace-pre-line font-sans"></p>
+                    </section>
+                    <section>
+                        <h2 class="text-lg font-bold mb-4">04. Education</h2>
+                        <p id="port6Education"
+                            class="text-sm text-gray-700 leading-relaxed whitespace-pre-line font-sans"></p>
+                    </section>
+                </div>
+            </div>
+            <footer class="mt-24 text-center">
+                <a href="#" id="port6Linkedin"
+                    class="inline-block px-8 py-3 border border-black hover:bg-black hover:text-white transition-colors uppercase text-xs tracking-widest mx-2">LinkedIn</a>
+            </footer>
+        </div>
+    </div>
+
+    <div id="portfolio7" class="portfolio-template bg-[#ffdf00] font-sans text-black relative">
+        <button
+            class="back-button bg-white border-4 border-black text-black font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all"><i
+                class="fas fa-arrow-left mr-2"></i> GO BACK</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio7')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+        <div class="container mx-auto px-6 py-20">
+            <div
+                class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mb-12 transform -rotate-1">
+                <h1 id="port7Name" class="text-6xl md:text-8xl font-black uppercase leading-none mb-4">YOUR NAME</h1>
+                <div class="inline-block bg-black text-white text-2xl font-bold px-4 py-2 transform rotate-2"><span
+                        id="port7Title">CREATIVE DEVELOPER</span></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-[#ff6b6b] border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <h2 class="text-4xl font-black mb-4 border-b-4 border-black inline-block">WHO AM I?</h2>
+                    <p id="port7Summary" class="text-xl font-bold leading-relaxed"></p>
+                </div>
+                <div
+                    class="bg-[#4ecdc4] border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-center items-center text-center">
+                    <h2 class="text-4xl font-black mb-4">HIRE ME</h2>
+                    <p id="port7Email" class="text-2xl font-bold underline mb-4"></p>
+                    <div class="flex gap-4">
+                        <a href="#" id="port7Linkedin"
+                            class="bg-white border-4 border-black px-6 py-2 font-bold hover:bg-black hover:text-white transition">LINKEDIN</a>
+                        <a href="#" id="port7Github"
+                            class="bg-white border-4 border-black px-6 py-2 font-bold hover:bg-black hover:text-white transition">GITHUB</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                <h2 class="text-4xl font-black mb-6 bg-black text-white inline-block px-2">WORK_HISTORY</h2>
+                <div id="port7Experience"
+                    class="text-lg font-bold space-y-4 whitespace-pre-line border-l-8 border-black pl-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio8" class="portfolio-template bg-[#f0e6d2] text-[#2c2c2c] font-serif">
+        <button class="back-button bg-black text-white font-serif italic"><i class="fas fa-arrow-left mr-2"></i> Return
+            to Edition</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio8')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+        <div class="max-w-5xl mx-auto px-6 py-12 border-x border-[#2c2c2c] min-h-screen relative">
+            <header class="text-center border-b-4 border-double border-[#2c2c2c] pb-8 mb-8">
+                <div class="flex justify-between border-b border-[#2c2c2c] pb-1 mb-4 text-xs uppercase tracking-widest">
+                    <span>Vol. 01</span><span>The Daily Portfolio</span><span id="port8Date"></span>
+                </div>
+                <h1 id="port8Name" class="text-6xl md:text-8xl font-black font-playfair uppercase tracking-tight mb-2">
+                    Your Name</h1>
+                <p id="port8Title" class="text-xl italic font-lora">The Professional Journey of a <span
+                        class="font-bold">Developer</span></p>
+            </header>
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-8 pr-6 md:border-r border-[#2c2c2c]">
+                    <h2 class="text-4xl font-bold font-playfair mb-4 leading-tight">Breaking: A New Talent Emerges</h2>
+                    <p class="first-letter:text-6xl first-letter:float-left first-letter:mr-2 first-letter:font-bold font-lora text-lg leading-relaxed text-justify mb-8"
+                        id="port8Summary"></p>
+                    <hr class="border-[#2c2c2c] my-6 w-1/2 mx-auto">
+                    <h3 class="text-2xl font-bold font-playfair mb-4 uppercase text-center decoration-double underline">
+                        Experience Report</h3>
+                    <div id="port8Experience"
+                        class="font-lora text-md leading-relaxed columns-1 md:columns-2 gap-8 whitespace-pre-line text-justify">
+                    </div>
+                </div>
+                <div class="md:col-span-4 space-y-8">
+                    <div class="border-2 border-[#2c2c2c] p-4 bg-white rotate-1 shadow-lg">
+                        <img id="port8UserImg" src="https://via.placeholder.com/150"
+                            class="w-full grayscale filter contrast-125 mb-2">
+                        <p class="text-xs text-center italic caption-bottom">Figure 1: The Candidate</p>
+                    </div>
+                    <div class="border-t-2 border-b-2 border-[#2c2c2c] py-4">
+                        <h4 class="font-bold uppercase text-center mb-2 font-sans text-sm">Skills & Expertise</h4>
+                        <ul id="port8Skills" class="list-disc pl-5 text-sm font-lora"></ul>
+                    </div>
+                    <div class="bg-[#2c2c2c] text-[#f0e6d2] p-6 text-center">
+                        <h4 class="font-bold uppercase mb-2 text-sm">Contact Details</h4>
+                        <p id="port8Email" class="text-xs mb-2"></p>
+                        <p id="port8Phone" class="text-xs mb-4"></p>
+                        <a href="#" id="port8Linkedin"
+                            class="block border border-[#f0e6d2] py-2 text-xs hover:bg-[#f0e6d2] hover:text-[#2c2c2c] transition">LinkedIn
+                            Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio9" class="portfolio-template bg-slate-950 text-white relative overflow-hidden">
+        <button class="back-button bg-violet-600 hover:bg-violet-500"><i class="fas fa-gamepad mr-2"></i> QUIT
+            GAME</button>
+        <button class="premium-download-btn" onclick="downloadPortfolioHTML('portfolio9')">
+            <i class="fas fa-download mr-2"></i> Download Free Source Code
+        </button>
+
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none">
+        </div>
+        <div class="container mx-auto px-6 py-20 relative z-10 flex flex-col items-center">
+            <div class="relative w-40 h-40 mb-8">
+                <div
+                    class="absolute inset-0 rounded-full border-4 border-transparent border-t-cyan-500 border-r-pink-500 border-b-yellow-500 border-l-violet-500 animate-spin">
+                </div>
+                <img id="port9UserImg" src="https://via.placeholder.com/150"
+                    class="absolute inset-2 w-36 h-36 rounded-full object-cover border-2 border-slate-800">
+            </div>
+            <h1 id="port9Name"
+                class="text-5xl md:text-7xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-400 drop-shadow-[0_0_10px_rgba(139,92,246,0.5)] mb-2 text-center">
+                PLAYER ONE</h1>
+            <div class="bg-slate-900/80 border border-slate-700 px-6 py-2 rounded-full mb-12">
+                <span class="text-emerald-400 animate-pulse">● Online</span> <span class="mx-2 text-slate-600">|</span>
+                <span id="port9Title" class="text-slate-300">Level 99 Developer</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 w-full max-w-5xl">
+                <div
+                    class="bg-slate-900/50 backdrop-blur border border-cyan-500/30 p-6 rounded-xl hover:border-cyan-500 transition duration-300 group">
+                    <h3 class="text-cyan-400 font-bold uppercase text-sm mb-4 tracking-widest"><i
+                            class="fas fa-user-astronaut mr-2"></i> Bio / Stats</h3>
+                    <p id="port9Summary" class="text-slate-300 leading-relaxed group-hover:text-white transition"></p>
+                </div>
+                <div
+                    class="bg-slate-900/50 backdrop-blur border border-pink-500/30 p-6 rounded-xl hover:border-pink-500 transition duration-300 group">
+                    <h3 class="text-pink-400 font-bold uppercase text-sm mb-4 tracking-widest"><i
+                            class="fas fa-scroll mr-2"></i> Completed Quests</h3>
+                    <div id="port9Experience" class="text-slate-300 whitespace-pre-line text-sm"></div>
+                </div>
+                <div
+                    class="col-span-full bg-slate-900/50 backdrop-blur border border-yellow-500/30 p-6 rounded-xl hover:border-yellow-500 transition duration-300">
+                    <h3 class="text-yellow-400 font-bold uppercase text-sm mb-4 tracking-widest"><i
+                            class="fas fa-toolbox mr-2"></i> Inventory (Skills)</h3>
+                    <div id="port9Skills" class="flex flex-wrap gap-3"></div>
+                </div>
+            </div>
+            <div class="mt-12 flex space-x-6">
+                <a href="#" id="port9Github"
+                    class="text-slate-400 hover:text-white text-2xl hover:scale-110 transition"><i
+                        class="fab fa-github"></i></a>
+                <a href="#" id="port9Linkedin"
+                    class="text-slate-400 hover:text-blue-400 text-2xl hover:scale-110 transition"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="#" id="port9EmailLink"
+                    class="text-slate-400 hover:text-emerald-400 text-2xl hover:scale-110 transition"><i
+                        class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+    <div id="loadTemplateModal" class="modal">
+        <div class="modal-content text-left">
+            <h3 class="text-2xl font-bold mb-4 text-center gradient-text">Saved Templates</h3>
+            <div id="savedTemplatesList" class="max-h-60 overflow-y-auto space-y-2 mb-4 pr-2">
+                <p class="text-slate-400 text-center text-sm">No saved templates found.</p>
+                <button type="button" id="loadTemplateBtn"
+                    class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold">
+                    <i class="fas fa-folder-open mr-2"></i> Load Saved
+                </button>
+            </div>
+
+            <div class="text-center">
+                <button id="closeLoadModalBtn"
+                    class="bg-slate-600 hover:bg-slate-500 px-4 py-2 rounded-lg text-sm">Close</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- ==============================
+     AdSense Friendly Content Block
+================================== -->
+    <section class="max-w-5xl mx-auto mt-20 p-10 bg-slate-900/50 border border-slate-800 rounded-2xl">
+
+        <h2 class="text-3xl font-bold gradient-text mb-4">
+            What is Skillfolio?
+        </h2>
+
+        <p class="text-slate-300 leading-relaxed mb-4">
+            Skillfolio is an AI-powered resume and portfolio builder designed for students,
+            freshers, and professionals. With Skillfolio, you can create a modern resume,
+            export it as PDF, and instantly generate a portfolio website in minutes.
+        </p>
+
+        <h3 class="text-xl font-semibold text-emerald-400 mt-6 mb-2">
+            🚀 Why Skillfolio is Useful
+        </h3>
+
+        <ul class="list-disc pl-6 text-slate-400 space-y-2">
+            <li>Create professional resumes without design skills</li>
+            <li>Generate portfolio websites instantly</li>
+            <li>Export clean PDF resumes for job applications</li>
+            <li>Perfect for internships, placements, freelancing</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-indigo-400 mt-6 mb-2">
+            ⭐ Frequently Asked Questions
+        </h3>
+
+        <div class="space-y-3 text-slate-300">
+            <p><b>Q:</b> Is Skillfolio free to use?<br>
+                <b>A:</b> Yes, Skillfolio provides free resume creation and portfolio export.
+            </p>
+
+            <p><b>Q:</b> Do you store my resume data?<br>
+                <b>A:</b> No. All information stays inside your browser and is never uploaded.
+            </p>
+
+            <p><b>Q:</b> Who is Skillfolio for?<br>
+                <b>A:</b> Students, job seekers, developers, and professionals.
+            </p>
+        </div>
+
+    </section>
+
+    <footer class="mt-16 border-t border-slate-800 pt-8 pb-4 text-center">
+        <p class="text-slate-400 text-sm">
+            Website by
+            <a href="https://devgourav.me" target="_blank" class="gradient-text font-semibold">
+                GouravRaj Singh Panwar
+            </a>
+        </p>
+        <div class="flex justify-center items-center space-x-6 mb-5">
+            <a href="https://www.linkedin.com/in/divinecodes-technology" target="_blank" aria-label="LinkedIn"
+                class="text-slate-400 hover:text-blue-500 transition-all transform hover:scale-110 hover:-translate-y-1">
+                <i class="fab fa-linkedin text-2xl"></i>
+            </a>
+            <a href="https://www.instagram.com/divinecodetechnology" target="_blank" aria-label="Instagram"
+                class="text-slate-400 hover:text-pink-500 transition-all transform hover:scale-110 hover:-translate-y-1">
+                <i class="fab fa-instagram text-2xl"></i>
+            </a>
+            <a href="mailto:divinecodestech@gmail.com" aria-label="Email"
+                class="text-slate-400 hover:text-emerald-400 transition-all transform hover:scale-110 hover:-translate-y-1">
+                <i class="fas fa-envelope text-2xl"></i>
+            </a>
+        </div>
+        <div class="flex justify-center gap-6 text-sm text-slate-400 mb-4">
+            <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
+            <a href="terms.html" class="hover:text-white">Terms</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+            <a href="about.html">About</a>
+
+        </div>
+        <p class="text-[11px] text-slate-600 mt-2">
+            © 2025 Skillfolio. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

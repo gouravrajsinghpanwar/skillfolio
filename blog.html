@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Why Skillfolio is the Ultimate Portfolio Builder</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2837889416928405"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-2837889416928405">
+
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #8b5cf6;
+            --dark-bg: #0f172a;
+            --dark-bg-light: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg), var(--dark-bg-light));
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Background Shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 5%;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 15%;
+            right: 10%;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--success);
+            top: 60%;
+            left: 80%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon-container {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
+        }
+
+        /* Nav */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            text-decoration: none;
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Blog Header */
+        .page-header {
+            text-align: center;
+            padding: 35px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-header p {
+            margin-top: 15px;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Blog Content */
+        .blog-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .blog-section h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .blog-section p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .blog-section ul {
+            margin-left: 20px;
+            color: var(--text-gray);
+        }
+
+        .blog-section li {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-gray);
+            padding: 25px 0;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 30px;
+        }
+
+        /* ===============================
+   NAVBAR BUTTON EFFECT 🔥
+   =============================== */
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        /* Normal Link */
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        /* Hover Effect */
+        .nav-link:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Active Page Link */
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.12);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+        }
+
+        /* Active Dot Indicator */
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        /* Click Effect */
+        .nav-link:active {
+            transform: scale(0.95);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.4s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .blog-card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .blog-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .read-btn {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .read-btn:hover {
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            padding: 30px 0 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-container">
+                    <img src="logo.png" class="logo-img">
+                </div>
+                Skillfolio
+            </a>
+
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <a href="blog.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Blog
+            </a>
+        </div>
+
+        <!-- Blog Title -->
+        <div class="page-header">
+            <h1>Why Skillfolio is the Ultimate Portfolio Builder 🚀</h1>
+            <p>
+                In today’s competitive world, a portfolio is more than a website — it is your digital identity.
+                Skillfolio helps students, freelancers, and professionals build a career-ready presence instantly.
+            </p>
+        </div>
+
+        <!-- Blog Sections -->
+        <div class="blog-section">
+            <h2>✨ What is Skillfolio?</h2>
+            <p>
+                Skillfolio is a modern platform designed to help users create professional resumes and portfolios
+                with stunning templates, AI assistance, and instant hosting.
+            </p>
+            <p>
+                Instead of sending boring PDFs, you can share a live portfolio link that looks premium and works on
+                every device.
+            </p>
+        </div>
+
+        <div class="blog-section">
+            <h2>🚀 Why Portfolios Matter Today</h2>
+            <p>
+                Recruiters and clients don’t just want qualifications — they want proof.
+                A portfolio shows your projects, skills, achievements, and personality.
+            </p>
+            <ul>
+                <li>Better job opportunities</li>
+                <li>Higher freelance trust</li>
+                <li>Strong online branding</li>
+                <li>Professional digital presence</li>
+            </ul>
+        </div>
+
+        <div class="blog-section">
+            <h2>⚡ Key Features of Skillfolio</h2>
+            <p>
+                Skillfolio is built with next-generation tools to make your career journey smoother:
+            </p>
+            <ul>
+                <li>AI-powered resume suggestions</li>
+                <li>Instant portfolio hosting</li>
+                <li>ATS-friendly templates</li>
+                <li>Modern glass UI design</li>
+                <li>Easy customization for everyone</li>
+            </ul>
+        </div>
+
+        <div class="blog-grid">
+
+            <!-- Blog Card 1 -->
+            <div class="blog-card animate-card">
+                <h2>Why Skillfolio is the Ultimate Portfolio Builder 🚀</h2>
+                <p>
+                    Skillfolio helps students & professionals build career-ready portfolios instantly.
+                </p>
+
+                <a href="post1.html" class="read-btn">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- Blog Card 2 -->
+            <div class="blog-card animate-card">
+                <h2>Top 5 Portfolio Mistakes to Avoid ❌</h2>
+                <p>
+                    Avoid these mistakes if you want recruiters to take you seriously.
+                </p>
+
+                <a href="post2.html" class="read-btn">
+                    Read More →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Skillfolio. All rights reserved. Empowering careers worldwide.</p>
+            <p style="margin-top: 10px;">
+                <a href="index.html">Home</a> •
+                <a href="about.html">About Us</a> •
+                <a href="#">Privacy Policy</a> •
+                <a href="terms.html">Terms of Service</a>
+            </p>
+            <p style="margin-top: 10px;">
+                A product of <strong>Divine Code Technology</strong> •
+                Made by <a href="https://devgourav.me" target="_blank" class="gradient-text font-semibold">
+                    GouravRaj Singh Panwar
+                </a>
+            </p>
+        </div>
+
+
+    </div>
+    <script>
+        /* ===============================
+     Skillfolio Main Script 🚀
+     Works on All Pages
+     =============================== */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* ===============================
+               Navbar Active Link Highlight
+               =============================== */
+
+            const currentPage =
+                window.location.pathname.split("/").pop() || "index.html";
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                if (link.getAttribute("href") === currentPage) {
+                    link.classList.add("active");
+                }
+            });
+
+
+            /* ===============================
+               Scroll Animation (Cards + Sections)
+               Works for: .animate-card, .animate-section
+               =============================== */
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, observerOptions);
+
+            // Animate all elements
+            document.querySelectorAll(".animate-card, .animate-section").forEach(el => {
+                observer.observe(el);
+            });
+
+
+            /* ===============================
+               Stats Counter Animation (Optional)
+               Only runs if stat IDs exist
+               =============================== */
+
+            function animateCounter(id, start, end, duration, suffix = "") {
+                const obj = document.getElementById(id);
+                if (!obj) return;
+
+                let startTime = null;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+
+                    const progress = Math.min((timestamp - startTime) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+
+                    obj.innerHTML = value + suffix;
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                }
+
+                window.requestAnimationFrame(step);
+            }
+
+            // Auto-run only if stats exist
+            setTimeout(() => {
+                animateCounter("stat1", 0, 10, 1500, "K+");
+                animateCounter("stat2", 0, 95, 1500, "%");
+                animateCounter("stat3", 0, 50, 1500, "+");
+            }, 500);
+
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillfolio - Build Your Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="pages/favicon.ico" type="image/x-icon">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2837889416928405"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-2837889416928405">
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --secondary: #8b5cf6;
+            --dark-bg: #0f172a;
+            --dark-bg-light: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg), var(--dark-bg-light));
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 15%;
+            right: 10%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--success);
+            top: 60%;
+            left: 80%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+        }
+
+        .logo-icon-container {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Main Card */
+        .main-card {
+            max-width: 500px;
+            width: 100%;
+            padding: 50px 40px;
+            border-radius: 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            transition: transform 0.5s, box-shadow 0.5s;
+            z-index: 10;
+            position: relative;
+        }
+
+        .main-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: #0f172a;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: #0f172a;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .feature i {
+            color: var(--success);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            bottom: auto;
+            width: 100%;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            padding: 20px 0 0 0;
+            margin-top: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Main card में थोड़ा नीचे का padding बढ़ाएं */
+        .main-card {
+            padding-bottom: 40px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+        /* Modal - SMALLER SIZE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--dark-bg-light);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 85%;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .modal-logo-container {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .modal-logo-icon {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .modal-logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: all 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 1001;
+        }
+
+        .close-modal:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal h2 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .modal h3 {
+            margin: 20px 0 12px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .modal p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .modal ul {
+            margin-left: 18px;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .modal li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+            position: relative;
+            padding-left: 8px;
+        }
+
+        .modal li::before {
+            content: '▸';
+            color: var(--primary);
+            position: absolute;
+            left: -12px;
+            font-size: 0.9rem;
+        }
+
+        .modal .btn {
+            padding: 14px 28px;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 30px 15px;
+                margin: 0 15px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+
+            .features {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .feature {
+                flex: 1;
+                min-width: 160px;
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .modal-content {
+                padding: 25px 20px;
+                max-width: 90%;
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .main-card {
+                padding: 30px 20px;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .modal-content {
+                padding: 20px 15px;
+                max-width: 95%;
+                width: 95%;
+            }
+
+            .modal-logo-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Scrollbar styling for modal */
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-icon-container">
+                <img src="logo.png" alt="Skillfolio Logo" class="logo-img">
+            </div>
+            <span>Skillfolio</span>
+        </div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <h1>Build Your Professional Portfolio</h1>
+            <p class="tagline">Showcase your skills, connect with opportunities, and accelerate your career growth. Free
+                forever plan available.</p>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value">100+</span>
+                    <span class="stat-label">Portfolios</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">95%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">4.8★</span>
+                    <span class="stat-label">User Rating</span>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <button class="btn btn-primary" id="getStartedBtn">
+                    <i class="fas fa-rocket btn-icon"></i>
+                    Get Started Free
+                </button>
+                <button class="btn btn-secondary" id="learnMoreBtn">
+                    <i class="fas fa-info-circle btn-icon"></i>
+                    Learn More
+                </button>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>No credit card required</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Customizable templates</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Free hosting included</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Skillfolio. All rights reserved. <a href="privacy.html">Privacy Policy</a> | <a
+                    href="terms.html">Terms of Service</a></p>
+            <p style="margin-top: 10px;">Made by <a href="https://devgourav.me" target="_blank"
+                    class="gradient-text font-semibold">
+                    GouravRaj Singh Panwar
+                </a>
+            </p>
+        </div>
+    </div>
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+
+            <div class="modal-logo">
+                <div class="modal-logo-container">
+                    <img src="logo.png" alt="Skillfolio Logo" class="logo-img">
+                </div>
+                <span class="modal-logo-text">Skillfolio</span>
+            </div>
+            <p>Skillfolio is a modern portfolio builder designed for professionals, freelancers, and creatives to
+                showcase their work in a visually stunning way.</p>
+
+            <h3>Key Features:</h3>
+            <ul>
+                <li>Drag-and-drop portfolio builder</li>
+                <li>Analytics dashboard</li>
+                <li>Mobile-optimized templates</li>
+                <li>SEO optimization tools</li>
+                <li>Social media integration</li>
+                <li>Export as PDF/Resume</li>
+            </ul>
+
+            <h3>Perfect For:</h3>
+            <ul>
+                <li>Developers & Programmers</li>
+                <li>Designers & Creatives</li>
+                <li>Writers & Content Creators</li>
+                <li>Photographers & Artists</li>
+                <li>Students & Graduates</li>
+                <li>Freelancers & Consultants</li>
+            </ul>
+
+            <p>Start building your professional online presence today and stand out to employers and clients.</p>
+
+            <button class="btn btn-primary" id="modalGetStarted" style="margin-top: 20px; width: 100%;">
+                <i class="fas fa-rocket"></i>
+                Start Building Now - Free Forever Plan
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const learnMoreBtn = document.getElementById('learnMoreBtn');
+        const modalGetStarted = document.getElementById('modalGetStarted');
+        const infoModal = document.getElementById('infoModal');
+        const closeModal = document.getElementById('closeModal');
+        let isRedirecting = false;
+
+        function redirectToIndex1() {
+            if (isRedirecting) return;
+
+            // FIX: Check if user is already on home.html page
+            if (window.location.href.includes('pages/home.html') || window.location.pathname.includes('pages/home.html')) {
+                console.log("Already on home page, skipping redirect");
+                return;
+            }
+
+            isRedirecting = true;
+
+            // Animate button
+            getStartedBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                getStartedBtn.style.transform = 'scale(1)';
+            }, 150);
+
+            // Show loading state
+            const originalText = getStartedBtn.innerHTML;
+            const originalModalText = modalGetStarted.innerHTML;
+
+            getStartedBtn.innerHTML = '<i class="fas fa-spinner loading"></i> Redirecting...';
+            getStartedBtn.disabled = true;
+
+            if (modalGetStarted) {
+                modalGetStarted.innerHTML = '<i class="fas fa-spinner loading"></i> Redirecting...';
+                modalGetStarted.disabled = true;
+            }
+
+            // Simulate short delay then redirect
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 800);
+        }
+
+        // Event Listeners
+        getStartedBtn.addEventListener('click', redirectToIndex1);
+
+        learnMoreBtn.addEventListener('click', function () {
+            infoModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModal.addEventListener('click', function () {
+            infoModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        modalGetStarted.addEventListener('click', function () {
+            infoModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            redirectToIndex1();
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (event) {
+            if (event.target === infoModal) {
+                infoModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && infoModal.style.display === 'flex') {
+                infoModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Animate stats counter
+        const statValues = document.querySelectorAll('.stat-value');
+        const finalValues = [100, 95, 4.8];
+
+        function animateCounter(element, finalValue, duration = 2000) {
+            let start = 0;
+            const increment = finalValue / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= finalValue) {
+                    element.textContent = finalValue.toLocaleString() +
+                        (element.textContent.includes('★') ? '★' :
+                            element.textContent.includes('%') ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = start.toFixed(1).replace('.0', '') +
+                        (element.textContent.includes('★') ? '★' :
+                            element.textContent.includes('%') ? '%' : '+');
+                }
+            }, 16);
+        }
+
+        // Animate stats when page loads
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                statValues.forEach((stat, index) => {
+                    const finalValue = finalValues[index];
+                    animateCounter(stat, finalValue);
+                });
+            }, 500);
+
+            // Add subtle pulse animation to CTA button
+            setInterval(() => {
+                getStartedBtn.style.boxShadow = '0 5px 20px rgba(56, 189, 248, 0.4)';
+                setTimeout(() => {
+                    getStartedBtn.style.boxShadow = '0 5px 15px rgba(56, 189, 248, 0.3)';
+                }, 1000);
+            }, 3000);
+        });
+
+        // Add floating animation to main card
+        const mainCard = document.querySelector('.main-card');
+        let floatDirection = 1;
+
+        function floatCard() {
+            const currentTransform = mainCard.style.transform;
+            const currentY = currentTransform ? parseFloat(currentTransform.match(/-?\d+\.?\d*/)) || 0 : 0;
+
+            if (Math.abs(currentY) >= 5) {
+                floatDirection *= -1;
+            }
+
+            mainCard.style.transform = `translateY(${currentY + floatDirection * 0.3}px)`;
+        }
+
+        // Start floating animation
+        setInterval(floatCard, 100);
+
+        // Add hover effect to logo
+        const logo = document.querySelector('.logo');
+        logo.addEventListener('mouseenter', function () {
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.3s';
+        });
+
+        logo.addEventListener('mouseleave', function () {
+            this.style.transform = 'scale(1)';
+        });
+
+        // Smooth scroll to top on page load
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Add console greeting
+        console.log('%c🚀 Skillfolio Portfolio Builder', 'color: #38bdf8; font-size: 18px; font-weight: bold;');
+        console.log('%cBuild your professional portfolio today!', 'color: #8b5cf6; font-size: 14px;');
+    </script>
+</body>
+
+</html>

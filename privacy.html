@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Privacy Policy - Skillfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Poppins Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2837889416928405"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-2837889416928405">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --secondary: #8b5cf6;
+            --dark-bg: #0f172a;
+            --dark-bg-light: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg), var(--dark-bg-light));
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animated Background Elements */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 15%;
+            right: 10%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--success);
+            top: 60%;
+            left: 80%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0 40px 0;
+            margin-bottom: 20px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            z-index: 10;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+        }
+
+        .logo-icon-container {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .page-header .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--text-gray);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Privacy Sections */
+        .privacy-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privacy-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .privacy-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .privacy-section:hover::before {
+            opacity: 1;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .privacy-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privacy-section p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .privacy-section b {
+            color: var(--primary);
+        }
+
+        .privacy-section .highlight {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 3px solid var(--primary);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        /* Key Points */
+        .key-points {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+
+        .key-points li {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .key-points li::before {
+            content: '▸';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Important Note */
+        .important-note {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 16px;
+            padding: 25px;
+            margin: 40px 0;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .important-note::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2338bdf8' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .important-note h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .important-note p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            text-align: center;
+            padding: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .email-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            padding: 30px 0 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-header .tagline {
+                font-size: 1.1rem;
+            }
+
+            .privacy-section {
+                padding: 25px 20px;
+            }
+
+            .privacy-section h2 {
+                font-size: 1.3rem;
+            }
+
+            .important-note {
+                padding: 20px 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .back-btn {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header .tagline {
+                font-size: 1rem;
+            }
+
+            .privacy-section {
+                padding: 20px 15px;
+            }
+
+            .section-number {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .email-link {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Animation for sections */
+        .animate-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .animate-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            position: relative;
+            z-index: 10;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+        }
+
+        .logo-icon-container {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #f8fafc;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link.active {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38bdf8;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #f8fafc;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: #38bdf8;
+            transform: translateX(-5px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                gap: 15px;
+            }
+
+            .nav-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+            }
+
+            .back-btn {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo-icon-container {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo-img {
+                width: 35px;
+                height: 35px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-link {
+                padding: 6px 10px;
+                font-size: 0.85rem;
+            }
+
+            .back-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="header">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-container">
+                    <img src="logo.png" alt="Skillfolio Logo" class="logo-img">
+                </div>
+                <span>Skillfolio</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header animate-section">
+            <h1>Privacy Policy</h1>
+            <p class="tagline">
+                Skillfolio respects your privacy. This Privacy Policy explains how we handle user data
+                and advertisements on our platform.
+            </p>
+        </div>
+
+        <!-- Important Note -->
+        <div class="important-note animate-section">
+            <h3><i class="fas fa-shield-alt"></i> Your Privacy Matters</h3>
+            <p>
+                At Skillfolio, we believe in transparency and user control. Your resume data stays
+                in your browser—we don't store it on our servers unless you explicitly choose to save it.
+            </p>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="privacy-section animate-section">
+            <div class="section-number">1</div>
+            <h2><i class="fas fa-info-circle"></i> Information We Collect</h2>
+            <p>
+                Skillfolio operates with a privacy-first approach. We minimize data collection to ensure
+                your information remains secure and under your control.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <b>Local Storage Only:</b> Your resume data remains inside your browser's local storage
+                    unless you choose to export it. We don't transmit this data to our servers.
+                </p>
+            </div>
+
+            <ul class="key-points">
+                <li>Resume content stays locally in your browser</li>
+                <li>No personal data is stored on our servers</li>
+                <li>Export options are completely user-controlled</li>
+                <li>You can clear your data anytime by clearing browser storage</li>
+            </ul>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="privacy-section animate-section">
+            <div class="section-number">2</div>
+            <h2><i class="fas fa-cookie-bite"></i> Cookies & Google AdSense</h2>
+            <p>
+                To support the free service, Skillfolio may display advertisements served by Google AdSense.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <b>Ad Personalization:</b> Google may use cookies to serve ads based on your browsing
+                    history and interests. You have control over these settings.
+                </p>
+            </div>
+
+            <ul class="key-points">
+                <li>Google AdSense displays relevant advertisements</li>
+                <li>Cookies may be used for ad personalization</li>
+                <li>Users can opt out of personalized ads through Google's Ads Settings</li>
+                <li>Ad preferences can be managed at <b>https://adssettings.google.com</b></li>
+            </ul>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="privacy-section animate-section">
+            <div class="section-number">3</div>
+            <h2><i class="fas fa-handshake"></i> Third Party Services</h2>
+            <p>
+                We use trusted third-party services to improve functionality and user experience.
+            </p>
+
+            <ul class="key-points">
+                <li>Google AdSense for advertising support</li>
+                <li>Analytics tools to understand usage patterns (non-personal data only)</li>
+                <li>Font and icon libraries for better design experience</li>
+                <li>All third-party services are vetted for privacy compliance</li>
+            </ul>
+
+            <p style="margin-top: 15px;">
+                These services may collect non-personal, aggregated usage data to help us improve
+                Skillfolio's performance and user experience.
+            </p>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="privacy-section animate-section">
+            <div class="section-number">4</div>
+            <h2><i class="fas fa-lock"></i> Data Security</h2>
+            <p>
+                We prioritize the security of any information that passes through our platform.
+            </p>
+
+            <div class="highlight">
+                <p>
+                    <b>Local Processing:</b> Since resume data is processed locally in your browser,
+                    the risk of external data breaches is significantly minimized.
+                </p>
+            </div>
+
+            <ul class="key-points">
+                <li>HTTPS encryption for all data transmission</li>
+                <li>Local browser storage keeps data on your device</li>
+                <li>No sensitive data stored on our servers</li>
+                <li>Regular security reviews of our code and infrastructure</li>
+            </ul>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="privacy-section animate-section">
+            <div class="section-number">5</div>
+            <h2><i class="fas fa-envelope"></i> Contact & Questions</h2>
+            <p>
+                We're committed to transparency and welcome any questions about our privacy practices.
+            </p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info animate-section">
+            <h3><i class="fas fa-headset"></i> Need Help With Privacy?</h3>
+            <p style="color: var(--text-gray); margin-bottom: 25px;">
+                If you have any privacy-related questions or concerns, please don't hesitate to reach out.
+            </p>
+
+            <a href="mailto:divinecodestech@gmail.com" class="email-link">
+                <i class="fas fa-paper-plane"></i>
+                divinecodestech@gmail.com
+            </a>
+
+            <p style="color: var(--text-gray); margin-top: 25px; font-size: 0.9rem;">
+                We typically respond within 24-48 hours
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Skillfolio. All rights reserved. Protecting your privacy is our priority.</p>
+            <p style="margin-top: 10px;">
+                <a href="index.html">Home</a> •
+                <a href="about.html">About Us</a> •
+                <a href="#">Privacy Policy</a> •
+                <a href="terms.html">Terms of Service</a>
+            </p>
+            <p style="margin-top: 10px;">Made by <a href="https://devgourav.me" target="_blank"
+                    class="gradient-text font-semibold">
+                    GouravRaj Singh Panwar
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                }
+
+                // For index.html being the default
+                if (currentPage === '' && linkPage === 'index.html') {
+                    link.classList.add('active');
+                }
+            });
+        });
+        // Scroll animation for sections
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animate-section elements
+            document.querySelectorAll('.animate-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
