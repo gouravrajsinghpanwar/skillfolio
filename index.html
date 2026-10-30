@@ -11,26 +11,39 @@
         rel="stylesheet">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta name="google-site-verification" content="HHwlPqiSp5XQon_jMjWzmL-oU2cIlyw5_5kHpR5uEwM" />
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["Organization", "SoftwareApplication"],
-  "@id": "https://skillfolio.tech/#organization",
-  "name": "SkillFolio",
-  "url": "https://skillfolio.tech/",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "All",
-  "sameAs": [
-    "https://www.wikidata.org/wiki/Q141615714"
-  ],
-  "founder": {
-    "@type": "Person",
-    "@id": "https://devgourav.me/#person",
-    "name": "Gouravraj Singh Panwar",
-    "url": "https://devgourav.me/",
-    "sameAs": "https://www.wikidata.org/wiki/Q141505352"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://skillfolio.tech/#webapp",
+      "name": "Skillfolio",
+      "url": "https://skillfolio.tech/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "creator": {
+        "@id": "https://skillfolio.tech/#founder"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://skillfolio.tech/#founder",
+      "name": "Gouravraj Singh Panwar",
+      "jobTitle": "Founder",
+      "url": "https://skillfolio.tech/",
+      "image": [
+        "https://divinecodes.tech/GouravRajSinghPanwar.jpg",
+        "https://divinecodes.tech/gouravrajsinghpanwar.png"
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141505352",
+        "https://www.instagram.com/itz_gouravpanwar"
+      ]
+    }
+  ]
 }
+</script>
 </script>
     <style>
         :root {
